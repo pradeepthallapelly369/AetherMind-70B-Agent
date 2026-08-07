@@ -59,46 +59,9 @@ graph TD
 Ensure Python 3.10+ and standard virtual environment tools are installed:
 
 ```bash
-git clone https://github.com/depradeep64/AirLLM.git
+git clone https://github.com/pradeepthallapelly369/AetherMind-70B-Agent.git
 cd AirLLM
-
-# Set up Virtual Environment
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-pip install requests flask
 ```
-
-### 2. Launch the Desktop Agent
-
-Run the launcher script to spin up the Flask backend and launch the standalone desktop window:
-
-```bash
-chmod +x launch_desktop_agent.sh
-./launch_desktop_agent.sh
-```
-
-The desktop window will open automatically at `http://127.0.0.1:7860`.
-
----
-
-## 🔌 REST API Endpoints
-
-| Endpoint | Method | Description |
-|---|---|---|
-| `/` | `GET` | Serves the Desktop Web UI interface |
-| `/api/status` | `GET` | Returns backend health, current model state, disk usage, and memory stats |
-| `/api/model/load` | `POST` | Switches active model target dynamically |
-| `/api/chat/stream` | `POST` | Initiates SSE stream for user prompt (supports optional `openrouter_key`) |
-
----
-
-## 📊 Benchmark & Performance Comparison
-
-| Execution Mode | Model Size | Hardware | Time to First Token | Total Generation Time |
-|---|---|---|---|---|
-| **OpenRouter Cloud Fast-Path** | 70B / 72B | Cloud H100 | **~0.4 seconds** | **~2.8 seconds** |
-| **AirLLM Local Engine** | 70B | CPU / Low VRAM | ~45 seconds | Layer-wise disk swap |
 
 ---
 
@@ -108,4 +71,4 @@ The desktop window will open automatically at `http://127.0.0.1:7860`.
 *Senior BI Developer · Data Engineer · AI Technical Lead*  
 - 💼 **LinkedIn**: [linkedin.com/in/pradeep-thallapelly-890b17312](https://linkedin.com/in/pradeep-thallapelly-890b17312)  
 - 📧 **Email**: [pradeep.thallapelly369@outlook.com](mailto:pradeep.thallapelly369@outlook.com)  
-- 🐙 **GitHub**: [@depradeep64](https://github.com/depradeep64)
+- 🐙 **GitHub**: [@pradeepthallapelly369](https://github.com/pradeepthallapelly369)
