@@ -59,16 +59,42 @@ graph TD
 Ensure Python 3.10+ and standard virtual environment tools are installed:
 
 ```bash
+# Clone Repository
 git clone https://github.com/pradeepthallapelly369/AetherMind-70B-Agent.git
 cd AirLLM
+
+# Create Virtual Environment & Install Dependencies
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
+
+### 2. Launch Desktop Application
+
+Run the automated launcher to start the Flask backend engine and launch the UI in App Mode:
+
+```bash
+chmod +x launch_desktop_agent.sh
+./launch_desktop_agent.sh
+```
+
+---
+
+## 🌐 API Endpoint Reference
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/status` | System health check, active model, and memory telemetry |
+| `GET` | `/api/models` | List of available local (AirLLM) and cloud (OpenRouter) 70B models |
+| `POST` | `/api/generate` | Server-Sent Events (SSE) streaming endpoint for AI response generation |
 
 ---
 
 ## 👤 Author & Maintainer
 
 **Pradeep Thallapelly**  
-*Senior BI Developer · Data Engineer · AI Technical Lead*  
+*Senior AI & Data Engineer / AI Technical Lead*  
 - 💼 **LinkedIn**: [linkedin.com/in/pradeep-thallapelly-890b17312](https://linkedin.com/in/pradeep-thallapelly-890b17312)  
 - 📧 **Email**: [pradeep.thallapelly369@outlook.com](mailto:pradeep.thallapelly369@outlook.com)  
 - 🐙 **GitHub**: [@pradeepthallapelly369](https://github.com/pradeepthallapelly369)
+

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-AIRLLM_DIR="/home/upc/every_thing_claude/AirLLM"
+AIRLLM_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$AIRLLM_DIR"
 
 echo "=== Launching Local 70B+ AI Agent Desktop App ==="

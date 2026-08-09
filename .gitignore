@@ -9,4 +9,6 @@ __pycache__
 air_llm/README.md
 .venv/
 *.log
+*.token
+push_all_repos.*
 
