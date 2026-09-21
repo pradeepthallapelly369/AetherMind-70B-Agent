@@ -12,13 +12,14 @@ if [ -f ".venv/bin/activate" ]; then
 fi
 
 # Check if Backend is already running on port 7860
-if ! curl -s http://127.0.0.1:7860/api/status > /dev/null; then
+if ! curl -s http://127.0.0.1:7860/api/status > /dev/null 2>&1 && ! nc -z 127.0.0.1 7860 > /dev/null 2>&1; then
     echo "[*] Starting local agent backend server on http://127.0.0.1:7860..."
-    python3 local_agent_backend.py > local_agent_backend.log 2>&1 &
+    nohup python3 local_agent_backend.py > local_agent_backend.log 2>&1 &
+    disown
     
     # Wait for server to bind port 7860
-    for i in {1..10}; do
-        if curl -s http://127.0.0.1:7860/api/status > /dev/null; then
+    for i in {1..15}; do
+        if curl -s http://127.0.0.1:7860/api/status > /dev/null 2>&1 || nc -z 127.0.0.1 7860 > /dev/null 2>&1; then
             echo "[✓] Backend server is up and listening."
             break
         fi
@@ -29,10 +30,10 @@ else
 fi
 
 # Open Desktop Window Mode in Google Chrome (or default browser)
-if command -v google-chrome > /dev/null; then
+if command -v google-chrome > /dev/null 2>&1; then
     echo "[*] Launching Desktop Window via Google Chrome..."
     google-chrome --app="http://127.0.0.1:7860" --user-data-dir="/tmp/chrome_local_agent_profile" > /dev/null 2>&1 &
-elif command -v chromium > /dev/null; then
+elif command -v chromium > /dev/null 2>&1; then
     echo "[*] Launching Desktop Window via Chromium..."
     chromium --app="http://127.0.0.1:7860" > /dev/null 2>&1 &
 else
